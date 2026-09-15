@@ -3,6 +3,24 @@ export const dynamic = 'force-dynamic';
 import Link from 'next/link';
 import { getAllProjects } from '@/lib/projects';
 import { getTaskCountsByProject } from '@/lib/tasks';
+import { getIntegrationSnapshot } from '@/lib/integrations/snapshot';
+import { heatBand } from '@/lib/integrations/health';
+
+function HeatDot({ score, title }) {
+  const band = heatBand(score);
+  return (
+    <span
+      title={`${title}: ${score == null ? 'no data' : `${score}/100`}`}
+      style={{
+        width: 7,
+        height: 7,
+        borderRadius: '50%',
+        background: band.color,
+        display: 'inline-block',
+      }}
+    />
+  );
+}
 
 const COLUMNS = [
   { status: 'Pitched', color: 'rgba(0,0,0,0.35)', label: 'Pitched' },
@@ -13,7 +31,10 @@ const COLUMNS = [
 
 export default async function ProjectsPage() {
   const projects = await getAllProjects();
-  const taskCounts = await getTaskCountsByProject(projects.map(p => p.id));
+  const [taskCounts, snapshot] = await Promise.all([
+    getTaskCountsByProject(projects.map(p => p.id)),
+    getIntegrationSnapshot(),
+  ]);
   const byStatus = (status) => projects.filter(p => p.status === status);
 
   return (
@@ -131,18 +152,19 @@ export default async function ProjectsPage() {
                     </div>
                   ) : (
                     colProjects.map(project => (
-                      <Link
+                      <div
                         key={project.id}
-                        href={`/admin/projects/${project.id}`}
-                        style={{ textDecoration: 'none', display: 'block' }}
-                      >
-                        <div style={{
+                        style={{
                           background: 'rgb(255,255,255)',
                           border: '1px solid rgba(0,0,0,0.12)',
                           padding: '16px 18px',
                           marginBottom: 10,
-                          cursor: 'pointer',
-                        }}>
+                        }}
+                      >
+                        <Link
+                          href={`/admin/projects/${project.id}`}
+                          style={{ textDecoration: 'none', display: 'block' }}
+                        >
                           <div style={{
                             fontFamily: 'var(--font-mono)',
                             fontSize: 13,
@@ -151,6 +173,7 @@ export default async function ProjectsPage() {
                           }}>
                             {project.name}
                           </div>
+                        </Link>
                           <div style={{
                             fontFamily: 'var(--font-mono)',
                             fontSize: 11,
@@ -212,8 +235,73 @@ export default async function ProjectsPage() {
                               £{project.budget.toLocaleString()}
                             </div>
                           )}
+                          {(project.gitRepo || project.vercelProjectUrl || project.vercelProjectId || project.liveUrl) && (
+                            <div style={{
+                              marginTop: 12,
+                              paddingTop: 10,
+                              borderTop: '1px dashed rgba(0,0,0,0.15)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: 10,
+                            }}>
+                              {snapshot.projects[project.id]?.github && (
+                                <span style={{
+                                  fontFamily: 'var(--font-mono)',
+                                  fontSize: 10,
+                                  letterSpacing: '0.08em',
+                                  color: 'var(--ink-soft)',
+                                }}>
+                                  {snapshot.projects[project.id].github.openPrCount} pr
+                                </span>
+                              )}
+                              <span style={{ display: 'inline-flex', gap: 5 }}>
+                                <HeatDot
+                                  score={snapshot.projects[project.id]?.health?.security?.score}
+                                  title="security"
+                                />
+                                <HeatDot
+                                  score={snapshot.projects[project.id]?.health?.seo?.score}
+                                  title="seo"
+                                />
+                              </span>
+                              {project.gitRepo && (
+                                <a
+                                  href={`https://github.com/${project.gitRepo}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  style={{
+                                    marginLeft: 'auto',
+                                    fontFamily: 'var(--font-mono)',
+                                    fontSize: 9,
+                                    letterSpacing: '0.14em',
+                                    textTransform: 'uppercase',
+                                    color: 'var(--ikb, rgb(0,47,167))',
+                                    textDecoration: 'none',
+                                  }}
+                                >
+                                  git ↗
+                                </a>
+                              )}
+                              {(project.vercelProjectUrl || project.vercelProjectId) && (
+                                <a
+                                  href={project.vercelProjectUrl || `https://vercel.com/${project.vercelProjectId}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  style={{
+                                    fontFamily: 'var(--font-mono)',
+                                    fontSize: 9,
+                                    letterSpacing: '0.14em',
+                                    textTransform: 'uppercase',
+                                    color: 'var(--ikb, rgb(0,47,167))',
+                                    textDecoration: 'none',
+                                  }}
+                                >
+                                  vercel ↗
+                                </a>
+                              )}
+                            </div>
+                          )}
                         </div>
-                      </Link>
                     ))
                   )}
                 </div>

@@ -4,16 +4,17 @@ import Link from 'next/link';
 import { getAllPosts } from '@/lib/blog';
 import { getAllProjects } from '@/lib/projects';
 import { getAllMembers } from '@/lib/members';
+import { PulseSection } from '@/components/admin/PulseSection';
 
 function StatTile({ label, value, sub }) {
   return (
-    <div style={{
+    <div className="admin-dashboard" style={{
       background: 'rgb(255,255,255)',
       border: '1px solid var(--ink)',
       padding: '28px 24px',
       flex: 1,
     }}>
-      <div style={{
+      <div className="admin-dashboard-header" style={{
         fontSize: 9,
         letterSpacing: '0.22em',
         textTransform: 'uppercase',
@@ -43,6 +44,64 @@ function StatTile({ label, value, sub }) {
           {sub}
         </div>
       )}
+    </div>
+  );
+}
+
+function ProjectStatTile({ active, completed, total }) {
+  const countStyle = {
+    fontFamily: 'var(--font-serif)',
+    fontSize: 44,
+    fontWeight: 400,
+    color: 'var(--ink)',
+    lineHeight: 1,
+  };
+
+  const countLabelStyle = {
+    fontSize: 9,
+    letterSpacing: '0.18em',
+    textTransform: 'uppercase',
+    color: 'var(--ink-soft)',
+    fontFamily: 'var(--font-mono)',
+    marginTop: 8,
+  };
+
+  return (
+    <div className="admin-dashboard" style={{
+      background: 'rgb(255,255,255)',
+      border: '1px solid var(--ink)',
+      padding: '28px 24px',
+      flex: 1.35,
+    }}>
+      <div className="admin-dashboard-header" style={{
+        fontSize: 9,
+        letterSpacing: '0.22em',
+        textTransform: 'uppercase',
+        color: 'var(--ink-soft)',
+        fontFamily: 'var(--font-mono)',
+        marginBottom: 12,
+      }}>
+        Projects
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
+        <div>
+          <div style={countStyle}>{active}</div>
+          <div style={countLabelStyle}>Active</div>
+        </div>
+        <div style={{ borderLeft: '1px solid rgba(0,0,0,0.12)', paddingLeft: 20 }}>
+          <div style={countStyle}>{completed}</div>
+          <div style={countLabelStyle}>Completed</div>
+        </div>
+      </div>
+      <div style={{
+        fontSize: 11,
+        color: 'var(--ink-soft)',
+        fontFamily: 'var(--font-mono)',
+        marginTop: 12,
+        letterSpacing: '0.06em',
+      }}>
+        {total} total
+      </div>
     </div>
   );
 }
@@ -82,6 +141,7 @@ export default async function AdminDashboard() {
 
   const publishedPosts = posts.filter(p => p.status === 'published');
   const activeProjects = projects.filter(p => p.status === 'Active');
+  const completedProjects = projects.filter(p => p.status === 'Completed');
   const hasStripe = !!process.env.STRIPE_SECRET_KEY;
 
   const recentPosts = publishedPosts.slice(0, 3);
@@ -120,7 +180,7 @@ export default async function AdminDashboard() {
             {greeting}.
           </div>
         </div>
-        <div style={{ display: 'flex', gap: 12 }}>
+        <div className="admin-dashboard-header-actions" style={{ display: 'flex', gap: 12 }}>
           <Link
             href="/admin/blog/new"
             style={{
@@ -158,11 +218,11 @@ export default async function AdminDashboard() {
       </div>
 
       {/* Stat tiles */}
-      <div style={{ display: 'flex', gap: 1, marginBottom: 56 }}>
-        <StatTile
-          label="Active Projects"
-          value={activeProjects.length}
-          sub={`${projects.length} total`}
+      <div className="admin-dashboard-stats" style={{ display: 'flex', gap: 1, marginBottom: 56 }}>
+        <ProjectStatTile
+          active={activeProjects.length}
+          completed={completedProjects.length}
+          total={projects.length}
         />
         <StatTile
           label="Published Posts"
@@ -177,7 +237,7 @@ export default async function AdminDashboard() {
         <StatTile
           label="Revenue"
           value="—"
-          sub={hasStripe ? 'loading…' : 'connect stripe'}
+          sub={hasStripe ? 'view finances' : 'connect stripe'}
         />
       </div>
 
@@ -376,8 +436,11 @@ export default async function AdminDashboard() {
         )}
       </div>
 
+      {/* Sites Pulse */}
+      <PulseSection />
+
       {/* Quick actions */}
-      <div style={{
+      <div className="admin-dashboard-quick-actions" style={{
         display: 'flex',
         gap: 24,
         paddingTop: 32,

@@ -44,6 +44,10 @@ export function ProjectForm({ initialData, members = [], isNew }) {
     dueDate: initialData?.dueDate || '',
     budget: initialData?.budget || '',
     memberIds: initialData?.memberIds || [],
+    gitRepo: initialData?.gitRepo || '',
+    liveUrl: initialData?.liveUrl || '',
+    vercelProjectId: initialData?.vercelProjectId || '',
+    vercelProjectUrl: initialData?.vercelProjectUrl || '',
   });
 
   function set(key, val) {
@@ -113,8 +117,8 @@ export function ProjectForm({ initialData, members = [], isNew }) {
   const saveLabel = { idle: '', saving: 'saving…', saved: 'saved ✓', error: 'error' }[saveState];
 
   return (
-    <div style={{ padding: '56px', maxWidth: 800 }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '28px 40px', marginBottom: 40 }}>
+    <div className="admin-form" style={{ padding: '56px', maxWidth: 800 }}>
+      <div className="admin-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '28px 40px', marginBottom: 40 }}>
 
         {/* Project Name — full width */}
         <div style={{ gridColumn: '1 / -1' }}>
@@ -204,6 +208,53 @@ export function ProjectForm({ initialData, members = [], isNew }) {
         </div>
       </div>
 
+      {/* Deployment */}
+      <div style={{ marginBottom: 40, paddingTop: 28, borderTop: '1.5px solid rgba(0,0,0,0.1)' }}>
+        <div style={{ ...labelStyle, marginBottom: 20 }}>Deployment Links</div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px 40px' }}>
+          <div>
+            <label style={labelStyle}>Git Repo</label>
+            <input
+              type="text"
+              value={form.gitRepo}
+              onChange={e => set('gitRepo', e.target.value)}
+              placeholder="owner/repo-name"
+              style={inputStyle}
+            />
+          </div>
+          <div>
+            <label style={labelStyle}>Live URL</label>
+            <input
+              type="text"
+              value={form.liveUrl}
+              onChange={e => set('liveUrl', e.target.value)}
+              placeholder="https://client-site.com"
+              style={inputStyle}
+            />
+          </div>
+          <div>
+            <label style={labelStyle}>Vercel Project ID</label>
+            <input
+              type="text"
+              value={form.vercelProjectId}
+              onChange={e => set('vercelProjectId', e.target.value)}
+              placeholder="prj_xxxxxxxxxxxxxxxx"
+              style={inputStyle}
+            />
+          </div>
+          <div>
+            <label style={labelStyle}>Vercel Dashboard URL</label>
+            <input
+              type="text"
+              value={form.vercelProjectUrl}
+              onChange={e => set('vercelProjectUrl', e.target.value)}
+              placeholder="https://vercel.com/team/project"
+              style={inputStyle}
+            />
+          </div>
+        </div>
+      </div>
+
       {/* Team Members */}
       {members.length > 0 && (
         <div style={{ marginBottom: 40 }}>
@@ -237,7 +288,7 @@ export function ProjectForm({ initialData, members = [], isNew }) {
       )}
 
       {/* Action row */}
-      <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+      <div className="admin-form-actions" style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
         <button
           onClick={handleSave}
           disabled={saving}

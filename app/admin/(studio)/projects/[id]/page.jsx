@@ -6,6 +6,8 @@ import { getProject } from '@/lib/projects';
 import { getAllMembers } from '@/lib/members';
 import { getAllTasks } from '@/lib/tasks';
 import { ProjectForm } from '@/components/admin/ProjectForm';
+import { ProjectOps } from '@/components/admin/ProjectOps';
+import { getIntegrationSnapshot, integrationConfig } from '@/lib/integrations/snapshot';
 
 export default async function EditProjectPage({ params }) {
   const { id } = await params;
@@ -16,9 +18,11 @@ export default async function EditProjectPage({ params }) {
     notFound();
   }
 
-  const [members, tasks] = await Promise.all([
+  const [members, tasks, snapshot, config] = await Promise.all([
     getAllMembers(),
     getAllTasks({ projectId: id }),
+    getIntegrationSnapshot(),
+    Promise.resolve(integrationConfig()),
   ]);
 
   const taskCounts = {
@@ -82,6 +86,12 @@ export default async function EditProjectPage({ params }) {
       </div>
 
       <ProjectForm initialData={project} members={members} isNew={false} />
+
+      <ProjectOps
+        project={project}
+        entry={snapshot.projects[project.id]}
+        config={config}
+      />
     </div>
   );
 }

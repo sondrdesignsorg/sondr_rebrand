@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/admin/integrations/refresh",
+      "schedule": "*/15 * * * *"
+    }
+  ]
+}

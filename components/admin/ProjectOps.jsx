@@ -1,4 +1,4 @@
-import { heatBand } from '@/lib/integrations/health';
+import { heatBand, HEAT_GRADIENT } from '@/lib/integrations/health';
 
 function CheckList({ checks }) {
   if (!checks?.length) {
@@ -8,9 +8,20 @@ function CheckList({ checks }) {
       </div>
     );
   }
+  const passed = checks.filter(c => c.pass).length;
+  const sorted = [...checks].sort((a, b) => Number(a.pass) - Number(b.pass));
   return (
     <div>
-      {checks.slice(0, 10).map((check, i) => (
+      <div style={{
+        fontSize: 9,
+        letterSpacing: '0.14em',
+        textTransform: 'uppercase',
+        color: 'var(--ink-soft)',
+        padding: '2px 0 6px',
+      }}>
+        {passed}/{checks.length} passed
+      </div>
+      {sorted.slice(0, 10).map((check, i) => (
         <div
           key={`${check.label}-${i}`}
           style={{
@@ -24,15 +35,28 @@ function CheckList({ checks }) {
           }}
         >
           <span style={{
-            color: check.pass ? 'var(--ink)' : 'rgb(180,0,0)',
+            color: check.pass ? 'rgb(21,122,50)' : 'rgb(180,0,0)',
             width: 10,
             flexShrink: 0,
           }}>
             {check.pass ? '✓' : '✕'}
           </span>
-          <span style={{ color: check.pass ? 'var(--ink)' : 'rgb(120,30,30)', minWidth: 150 }}>
+          <span style={{ color: check.pass ? 'var(--ink)' : 'rgb(150,20,20)', minWidth: 150 }}>
             {check.label}
           </span>
+          {check.group && (
+            <span style={{
+              flexShrink: 0,
+              fontSize: 8,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              color: 'var(--ink-soft)',
+              border: '1px solid rgba(0,0,0,0.14)',
+              padding: '1px 5px',
+            }}>
+              {check.group}
+            </span>
+          )}
           {check.detail && (
             <span style={{
               color: 'var(--ink-soft)',
@@ -45,6 +69,48 @@ function CheckList({ checks }) {
           )}
         </div>
       ))}
+      {checks.length > 10 && (
+        <div style={{
+          fontSize: 9,
+          letterSpacing: '0.12em',
+          color: 'rgba(0,0,0,0.35)',
+          paddingTop: 6,
+        }}>
+          +{checks.length - 10} more
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ScoreMeter({ score }) {
+  if (score == null) return null;
+  return (
+    <div style={{ marginTop: 14, position: 'relative' }}>
+      <div style={{ height: 4, background: HEAT_GRADIENT }} />
+      <span style={{
+        position: 'absolute',
+        top: -3.5,
+        left: `calc(${Math.min(100, Math.max(0, score))}% - 5px)`,
+        width: 10,
+        height: 10,
+        borderRadius: '50%',
+        background: heatBand(score).color,
+        border: '1.5px solid rgb(255,255,255)',
+        boxShadow: '0 0 0 1px rgba(0,0,0,0.35)',
+      }} />
+      <div style={{
+        display: 'flex',
+        justifyContent: 'space-between',
+        marginTop: 6,
+        fontSize: 8,
+        letterSpacing: '0.14em',
+        textTransform: 'uppercase',
+        color: 'rgba(0,0,0,0.35)',
+      }}>
+        <span>0 poor</span>
+        <span>100 strong</span>
+      </div>
     </div>
   );
 }
@@ -114,6 +180,18 @@ function HeatPanel({ title, kind, data }) {
           {data.detail}
         </div>
       )}
+      {(data?.performance != null || data?.bestPractices != null) && (
+        <div style={{
+          fontSize: 10,
+          color: 'var(--ink-soft)',
+          fontFamily: 'var(--font-mono)',
+          marginBottom: 10,
+          letterSpacing: '0.04em',
+        }}>
+          performance {data.performance ?? '—'} · best practices {data.bestPractices ?? '—'}
+        </div>
+      )}
+      <ScoreMeter score={data?.score} />
       <CheckList checks={data?.checks} />
       {data?.updatedAt && (
         <div style={{

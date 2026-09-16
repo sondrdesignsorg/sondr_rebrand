@@ -1,8 +1,33 @@
 import Link from 'next/link';
 import { getIntegrationSnapshot, integrationConfig } from '@/lib/integrations/snapshot';
 import { getAllProjects } from '@/lib/projects';
+import { HEAT_GRADIENT } from '@/lib/integrations/health';
 import { HeatBadge } from './HeatBadge';
 import { PulseRefresh } from './PulseRefresh';
+
+function HeatLegend() {
+  return (
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+      <span style={{
+        fontSize: 8,
+        letterSpacing: '0.14em',
+        textTransform: 'uppercase',
+        color: 'rgba(0,0,0,0.4)',
+      }}>
+        poor
+      </span>
+      <span style={{ width: 70, height: 5, background: HEAT_GRADIENT, display: 'inline-block' }} />
+      <span style={{
+        fontSize: 8,
+        letterSpacing: '0.14em',
+        textTransform: 'uppercase',
+        color: 'rgba(0,0,0,0.4)',
+      }}>
+        strong
+      </span>
+    </span>
+  );
+}
 
 const DEPLOY_STATE_COLORS = {
   READY: 'var(--ink)',
@@ -82,7 +107,10 @@ export async function PulseSection() {
               : 'no scan yet — refresh to run the first one'}
           </div>
         </div>
-        <PulseRefresh />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+          <HeatLegend />
+          <PulseRefresh />
+        </div>
       </div>
 
       {missing.length > 0 && (

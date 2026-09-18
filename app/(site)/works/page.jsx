@@ -3,7 +3,7 @@ import { WorksScreen } from '@/components/site/WorksScreen';
 export const metadata = {
   title: 'Works',
   description:
-    'The full works library — every site, brand, and project we\'ve built, filed by hand. 7 projects and counting.',
+    'The full works library — every site, brand, and project we\'ve built, filed by hand. 8 projects and counting.',
   alternates: { canonical: '/works' },
   openGraph: {
     title: 'Works | Sondr Designs',

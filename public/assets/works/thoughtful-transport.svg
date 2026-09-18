@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520">
+
+  <!-- Background: warm butter yellow -->
+  <rect width="400" height="520" fill="#f4e3b2"/>
+
+  <!-- Sun — top-left, oahu warmth -->
+  <circle cx="84" cy="88" r="30" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="84" y1="44" x2="84" y2="56" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="84" y1="120" x2="84" y2="132" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="40" y1="88" x2="52" y2="88" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="116" y1="88" x2="128" y2="88" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="52" y1="56" x2="60" y2="64" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="108" y1="112" x2="116" y2="120" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="108" y1="64" x2="116" y2="56" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="52" y1="120" x2="60" y2="112" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Route — dotted path from pickup point to the van door -->
+  <path d="M 128 156 Q 232 236, 182 274" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <circle cx="128" cy="156" r="5" fill="#1a1a1a"/>
+  <rect x="178" y="270" width="8" height="8" fill="#1a1a1a"/>
+
+  <!-- Van — side profile with open sliding door and ramp -->
+  <rect x="110" y="262" width="210" height="130" rx="20" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+  <!-- Windshield — angled at the front (right) -->
+  <line x1="320" y1="262" x2="272" y2="300" stroke="#1a1a1a" stroke-width="2.4"/>
+  <!-- Cab divider -->
+  <line x1="272" y1="300" x2="272" y2="384" stroke="#1a1a1a" stroke-width="1.6"/>
+  <!-- Door frame — left jamb and top track -->
+  <line x1="180" y1="272" x2="180" y2="384" stroke="#1a1a1a" stroke-width="1.8"/>
+  <line x1="180" y1="272" x2="240" y2="272" stroke="#1a1a1a" stroke-width="1.8"/>
+  <!-- Open door panel — slid right -->
+  <rect x="240" y="274" width="30" height="106" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <!-- Ramp from door down to the ground -->
+  <line x1="180" y1="380" x2="120" y2="392" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Wheels -->
+  <circle cx="164" cy="386" r="19" fill="none" stroke="#1a1a1a" stroke-width="2.6"/>
+  <circle cx="164" cy="386" r="7" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+  <circle cx="272" cy="386" r="19" fill="none" stroke="#1a1a1a" stroke-width="2.6"/>
+  <circle cx="272" cy="386" r="7" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+
+  <!-- Ground line -->
+  <line x1="40" y1="392" x2="360" y2="392" stroke="#1a1a1a" stroke-width="1.2" opacity="0.35"/>
+
+  <!-- Wheelchair at the foot of the ramp — seat and back in ikb -->
+  <circle cx="62" cy="378" r="12" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+  <circle cx="62" cy="378" r="4" fill="#1a1a1a"/>
+  <circle cx="94" cy="378" r="12" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+  <circle cx="94" cy="378" r="4" fill="#1a1a1a"/>
+  <circle cx="110" cy="388" r="4.5" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="62" y1="358" x2="94" y2="358" stroke="#0051FF" stroke-width="6" stroke-linecap="round"/>
+  <line x1="62" y1="334" x2="62" y2="358" stroke="#0051FF" stroke-width="6" stroke-linecap="round"/>
+  <line x1="94" y1="358" x2="110" y2="388" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round"/>
+
+</svg>

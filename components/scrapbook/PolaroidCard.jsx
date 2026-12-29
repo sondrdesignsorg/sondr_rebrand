@@ -20,7 +20,7 @@ export function PolaroidCard({
   tint,
   caption,
   tilt = -2,
-  width = 260,
+  width,
   assetBase = '',
   email,
   comingSoon = false,
@@ -31,7 +31,7 @@ export function PolaroidCard({
   ...rest
 }) {
   const frame = `${assetBase}assets/polaroid-frame.png`;
-  const height = width * (951 / 731) + 8;
+  const sizing = width ? { width, height: width * (951 / 731) + 8 } : { width: '100%', aspectRatio: '731 / 959' };
 
   const seed = caption || src || String(tilt);
   const shadowY = 5 + seededRand(seed, 'sy') * 4; // 5..9
@@ -84,8 +84,9 @@ export function PolaroidCard({
             position: 'absolute',
             left: '9%', right: '9%', bottom: '10%',
             fontFamily: 'var(--font-mono)',
-            fontSize: '13px',
-            letterSpacing: 'var(--tracking-wide)',
+            fontSize: width ? '13px' : 'clamp(8.5px, 2.5vw, 12px)',
+            letterSpacing: width ? 'var(--tracking-wide)' : '.04em',
+            lineHeight: 1.2,
             color: 'var(--ink)',
             textAlign: 'center',
           }}
@@ -101,8 +102,7 @@ export function PolaroidCard({
       <div
         className="sondr-flip sc-polaroid"
         style={{
-          width,
-          height,
+          ...sizing,
           perspective: 800,
           transform: `rotate(${tilt}deg)`,
           cursor: 'pointer',

@@ -17,7 +17,7 @@ export function FlipPolaroid({
   notes,
   url,
   tilt = -2,
-  width = 260,
+  width,
   assetBase = '',
   comingSoon = false,
   fastener,
@@ -25,7 +25,8 @@ export function FlipPolaroid({
   ...rest
 }) {
   const frame = `${assetBase}assets/polaroid-frame.png`;
-  const height = width * (951 / 731) + 8;
+  // no explicit width (mobile): fill the grid cell and keep the polaroid's proportions
+  const sizing = width ? { width, height: width * (951 / 731) + 8 } : { width: '100%', aspectRatio: '731 / 959' };
 
   const imgSrc = logoSrc || src;
 
@@ -33,8 +34,7 @@ export function FlipPolaroid({
     <div
       className="sondr-flip sc-polaroid"
       style={{
-        width,
-        height,
+        ...sizing,
         perspective: 800,
         transform: `rotate(${tilt}deg)`,
         cursor: 'pointer',
@@ -98,7 +98,7 @@ export function FlipPolaroid({
           {caption != null && (
             <figcaption style={{
               position: 'absolute', left: '9%', right: '9%', bottom: '8%',
-              fontFamily: 'var(--font-mono)', fontSize: 13, letterSpacing: 'var(--tracking-wide)',
+              fontFamily: 'var(--font-mono)', fontSize: width ? 13 : 'clamp(8.5px, 2.5vw, 12px)', letterSpacing: width ? 'var(--tracking-wide)' : '.04em', lineHeight: 1.2,
               color: 'var(--ink)', textAlign: 'center',
             }}>{caption}</figcaption>
           )}

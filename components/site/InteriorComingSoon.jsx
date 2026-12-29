@@ -5,6 +5,7 @@ import { Heading } from '@/components/typography/Heading';
 import { MonoText } from '@/components/typography/MonoText';
 import { Button } from '@/components/core/Button';
 import { StickyNote } from '@/components/scrapbook/StickyNote';
+import { Fastener } from '@/components/scrapbook/Fastener';
 import { Divider } from '@/components/core/Divider';
 
 export function InteriorComingSoon() {
@@ -30,20 +31,8 @@ export function InteriorComingSoon() {
       >
         {!mobile && (
           <>
-            <img
-              src="/assets/tape-cream.png"
-              alt=""
-              style={{
-                position: 'absolute',
-                width: 260,
-                top: 50,
-                right: 90,
-                transform: 'rotate(-5deg)',
-                filter: 'drop-shadow(2px 2px 4px rgba(0,0,0,.35))',
-                zIndex: 0,
-              }}
-            />
             <StickyNote tilt={5} size={190} style={{ position: 'absolute', top: 80, right: 110, zIndex: 0 }}>
+              <Fastener kind="pin" seed="interior-note" style={{ top: -9 }} />
               something careful is being made here.
             </StickyNote>
           </>

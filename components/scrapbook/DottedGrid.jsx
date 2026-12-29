@@ -16,8 +16,7 @@ export function DottedGrid({
       style={{
         position: 'relative',
         backgroundColor: paper,
-        backgroundImage:
-          'radial-gradient(var(--dot) var(--dot-size), transparent var(--dot-size))',
+        backgroundImage: 'var(--dot-gradient)',
         backgroundSize: 'var(--grid-pitch) var(--grid-pitch)',
         ...style,
       }}

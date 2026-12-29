@@ -13,6 +13,10 @@ export interface PolaroidCardProps {
   assetBase?: string;
   onClick?: (e: React.MouseEvent) => void;
   style?: React.CSSProperties;
+  /** Renders a piece of tape on the front face; flips away with the card. */
+  tape?: boolean;
+  /** What holds the card to the page: 'tape' | 'tape-blue' | 'corner' | 'double' | 'pin' | 'clip'. */
+  fastener?: 'tape' | 'tape-blue' | 'corner' | 'double' | 'pin' | 'clip' | 'none';
 }
 
 /**

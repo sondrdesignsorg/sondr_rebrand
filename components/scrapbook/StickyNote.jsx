@@ -9,11 +9,13 @@ export function StickyNote({
   tilt = -3,
   color = 'var(--sticky-yellow)',
   size = 220,
+  className = '',
   style = {},
   ...rest
 }) {
   return (
     <div
+      className={`sc-sticky ${className}`.trim()}
       style={{
         position: 'relative',
         width: size,

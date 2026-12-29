@@ -45,9 +45,6 @@ export function StudioScreen() {
       }}>
         {TEAM.map((member, index) => (
           <div key={member.name} style={{ position: 'relative', width: mobile ? '100%' : 240, maxWidth: 240 }}>
-            {index % 2 === 0 && !mobile && (
-              <img src="/assets/tape-cream.png" alt="" style={{ position: 'absolute', width: 120, top: -20, left: 60, zIndex: 3, transform: 'rotate(-8deg)', filter: 'drop-shadow(1px 2px 3px rgba(0,0,0,.22))' }} />
-            )}
             <PolaroidCard
               width={mobile ? undefined : 240}
               tilt={[-3, 2, -2][index % 3]}
@@ -57,6 +54,7 @@ export function StudioScreen() {
               caption={member.name}
               email={member.email}
               comingSoon
+              fastener={['tape', 'pin', 'clip'][index % 3]}
               style={mobile ? { width: '100%' } : undefined}
             />
             <MonoText muted size="small" style={{ textAlign: 'center', marginTop: 10 }}>{member.role}</MonoText>

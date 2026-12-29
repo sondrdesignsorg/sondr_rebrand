@@ -7,6 +7,7 @@ import { Field } from '@/components/core/Field';
 import { Button } from '@/components/core/Button';
 import { Card } from '@/components/core/Card';
 import { StickyNote } from '@/components/scrapbook/StickyNote';
+import { Fastener } from '@/components/scrapbook/Fastener';
 import { SondrIcon } from '@/components/navigation/SondrIcon';
 
 const CONTACTS = [
@@ -68,12 +69,13 @@ export function ContactScreen() {
             </div>
           ))}
           <StickyNote tilt={-5} size={210} style={{ marginTop: 40 }}>
+            <Fastener kind="pin" seed="hours-note" style={{ top: -9 }} />
             studio hours - mon to thu, 10-6. we reply to every note.
           </StickyNote>
         </div>
 
         <div className="contact-form-col" style={{ position: 'relative', width: 460 }}>
-          <img src="/assets/tape-blue.png" alt="" style={{ position: 'absolute', width: 210, top: -26, left: 130, zIndex: 2, transform: 'rotate(3deg)', filter: 'drop-shadow(2px 2px 4px rgba(0,0,0,.4))' }} />
+          <Fastener kind="tape-blue" seed="contact-form" style={{ width: 170, left: 'calc(50% - 85px)', top: -86 }} />
           <Card lift style={{ padding: 36 }}>
             {sent ? (
               <div>

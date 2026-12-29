@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Heading } from '@/components/typography/Heading';
 import { MonoText } from '@/components/typography/MonoText';
+import { FASTENERS } from '@/components/scrapbook/Fastener';
 import { FlipPolaroid } from '@/components/scrapbook/FlipPolaroid';
 import { WORKS, swatch } from '@/lib/siteData';
 
@@ -64,7 +65,8 @@ export function WorksScreen() {
           <FlipPolaroid
             key={work.title}
             width={mobile ? undefined : 244}
-            tilt={[-2, 2, -1, 3, -3, 1][index % 6]}
+            tilt={[-2.5, 2, -1, 3.2, -3, 1.4, -1.8][index % 7]}
+            fastener={FASTENERS[(index * 5 + 1) % FASTENERS.length]}
             assetBase="/"
             src={work.image ? undefined : swatch(work.tint)}
             logoSrc={work.image}
@@ -75,7 +77,7 @@ export function WorksScreen() {
             notes={work.notes}
             url={work.url}
             comingSoon={work.comingSoon}
-            style={mobile ? { width: '100%' } : undefined}
+            style={mobile ? { width: '100%' } : { marginTop: [0, 18, -6, 26, 8, -10, 20][index % 7] }}
           />
         ))}
       </div>

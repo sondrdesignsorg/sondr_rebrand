@@ -1,4 +1,5 @@
 import React from 'react';
+import { Fastener } from './Fastener';
 
 /**
  * FlipPolaroid — a work card that shows a polaroid on the front and, on
@@ -19,6 +20,7 @@ export function FlipPolaroid({
   width = 260,
   assetBase = '',
   comingSoon = false,
+  fastener,
   style = {},
   ...rest
 }) {
@@ -29,7 +31,7 @@ export function FlipPolaroid({
 
   return (
     <div
-      className="sondr-flip"
+      className="sondr-flip sc-polaroid"
       style={{
         width,
         height,
@@ -61,6 +63,7 @@ export function FlipPolaroid({
             filter: 'drop-shadow(0 6px 14px rgba(0,0,0,0.20))',
           }}
         >
+          {fastener && <Fastener kind={fastener} seed={caption || title || String(tilt)} assetBase={assetBase} />}
           <div style={{ position: 'relative', width: '100%', aspectRatio: '731 / 951' }}>
             {/* Frame first — sets container height and provides the border */}
             <img src={frame} alt="" aria-hidden="true" draggable={false}

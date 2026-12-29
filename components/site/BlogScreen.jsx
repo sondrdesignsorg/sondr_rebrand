@@ -1,3 +1,4 @@
+import { Fastener } from '@/components/scrapbook/Fastener';
 import { Heading } from '@/components/typography/Heading';
 import { MonoText } from '@/components/typography/MonoText';
 import { Button } from '@/components/core/Button';
@@ -45,6 +46,7 @@ export function BlogScreen() {
 
       <section className="blog-empty-section" style={{ padding: '0 80px 80px' }}>
         <div style={{
+          position: 'relative',
           border: '1.5px dashed var(--rule-color)',
           padding: '80px 48px',
           display: 'flex',
@@ -54,11 +56,7 @@ export function BlogScreen() {
           gap: 16,
           background: 'rgba(255,255,255,0.35)',
         }}>
-          <img
-            src="/assets/tape-cream.png"
-            alt=""
-            style={{ width: 160, transform: 'rotate(-4deg)', opacity: 0.7, filter: 'drop-shadow(1px 2px 3px rgba(0,0,0,.15))' }}
-          />
+          <Fastener kind="tape" seed="blog-empty" style={{ width: 150, left: 'calc(50% - 75px)', top: -22 }} />
           <Heading level="heading" as="p" style={{ fontSize: 28, marginTop: 8 }}>first entries coming soon</Heading>
           <MonoText muted style={{ maxWidth: 400, lineHeight: 1.8 }}>
             we're filling the margins now — notes on kerning, wireframes, and how a brief becomes a brand. sign up below to get the first post.

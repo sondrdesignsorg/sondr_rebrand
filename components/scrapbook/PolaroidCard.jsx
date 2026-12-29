@@ -1,6 +1,19 @@
 'use client';
 
 import React from 'react';
+import { Fastener } from './Fastener';
+
+// Deterministic 0..1 pseudo-random, so the same card always renders the
+// same "handmade" jitter (no hydration mismatch), but different cards
+// (different seeds) don't look machine-stamped identical.
+function seededRand(seed, salt) {
+  const str = `${seed}-${salt}`;
+  let h = 0;
+  for (let i = 0; i < str.length; i++) {
+    h = (h * 31 + str.charCodeAt(i)) | 0;
+  }
+  return ((h >>> 0) % 1000) / 1000;
+}
 
 export function PolaroidCard({
   src,
@@ -13,18 +26,27 @@ export function PolaroidCard({
   comingSoon = false,
   onClick,
   style = {},
+  tape = false,
+  fastener,
   ...rest
 }) {
   const frame = `${assetBase}assets/polaroid-frame.png`;
   const height = width * (951 / 731) + 8;
 
+  const seed = caption || src || String(tilt);
+  const shadowY = 5 + seededRand(seed, 'sy') * 4; // 5..9
+  const shadowBlur = 12 + seededRand(seed, 'sb') * 8; // 12..20
+  const shadowAlpha = 0.15 + seededRand(seed, 'sa') * 0.09; // .15..24
+
   const front = (
     <>
+      {(fastener || tape) && <Fastener kind={fastener || 'tape'} seed={seed} assetBase={assetBase} />}
       <div style={{ position: 'relative', width: '100%', aspectRatio: '731 / 951' }}>
         <div
           style={{
             position: 'absolute',
             top: '5.5%', left: '9%', right: '9%', bottom: '17%',
+            zIndex: 1, // photo sits above the frame; the frame art has a placeholder fill in its window
             backgroundColor: tint || 'var(--paper-edge)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
@@ -77,7 +99,7 @@ export function PolaroidCard({
   if (email) {
     return (
       <div
-        className="sondr-flip"
+        className="sondr-flip sc-polaroid"
         style={{
           width,
           height,
@@ -107,7 +129,7 @@ export function PolaroidCard({
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden',
               transform: 'rotateY(0deg) translateZ(0.1px)',
-              filter: 'drop-shadow(0 6px 14px rgba(0,0,0,0.20))',
+              filter: `drop-shadow(0 1px 2px rgba(0,0,0,0.18)) drop-shadow(0 ${shadowY}px ${shadowBlur}px rgba(0,0,0,${shadowAlpha}))`,
             }}
           >
             {front}
@@ -167,6 +189,7 @@ export function PolaroidCard({
 
   return (
     <figure
+      className="sc-polaroid"
       onClick={onClick}
       style={{
         position: 'relative',
@@ -174,7 +197,7 @@ export function PolaroidCard({
         margin: 0,
         transform: `rotate(${tilt}deg)`,
         cursor: onClick ? 'pointer' : 'default',
-        filter: 'drop-shadow(0 6px 14px rgba(0,0,0,0.20))',
+        filter: `drop-shadow(0 1px 2px rgba(0,0,0,0.18)) drop-shadow(0 ${shadowY}px ${shadowBlur}px rgba(0,0,0,${shadowAlpha}))`,
         transition: 'transform 160ms ease',
         ...style,
       }}

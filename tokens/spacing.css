@@ -6,7 +6,6 @@
   /* ---- Dotted-grid ---- */
   /* --grid-pitch: 28px; */
   --grid-pitch: 40px;        /* distance between dots */
-  --dot-size: 2px;           /* dot diameter */
   --margin-rule-x: 180px;    /* left notebook margin line, from Figma */
 
   /* ---- Spacing scale (loose, hand-placed feel) ---- */
@@ -27,8 +26,13 @@
   --tilt-md: 3deg;    /* @kind other */
   --tilt-lg: -5deg;   /* @kind other */
 
-  /* ---- The dotted-grid paint (drop onto any surface) ---- */
+  /* ---- The dotted-grid paint (drop onto any surface) ----
+     Soft-edged so each dot reads like a printed ink dot rather than a
+     crisp vector circle — a hard-stop radial-gradient (same two radii)
+     renders as a stamped-looking disc at this small a size. */
+  --dot-gradient:
+    radial-gradient(circle, var(--dot) 0px, var(--dot) 1px, transparent 2.4px);
   --dotted-grid:
-    radial-gradient(var(--dot) var(--dot-size), transparent var(--dot-size))
+    var(--dot-gradient)
     0 0 / var(--grid-pitch) var(--grid-pitch);
 }

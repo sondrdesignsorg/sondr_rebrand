@@ -6,8 +6,10 @@ import { Heading } from '@/components/typography/Heading';
 import { MonoText } from '@/components/typography/MonoText';
 import { Button } from '@/components/core/Button';
 import { Divider } from '@/components/core/Divider';
+import { Fastener, FASTENERS } from '@/components/scrapbook/Fastener';
 import { StickyNote } from '@/components/scrapbook/StickyNote';
 import { FlipPolaroid } from '@/components/scrapbook/FlipPolaroid';
+import { HeroCollage } from '@/components/site/HeroCollage';
 import { WORKS, swatch } from '@/lib/siteData';
 
 function SwipeHint() {
@@ -96,6 +98,7 @@ function FeaturedWorks() {
       key={work.title}
       width={290}
       tilt={[-3, 2, -2, 3, -1, 2][index % 6]}
+      fastener={FASTENERS[(index * 5 + 1) % FASTENERS.length]}
       assetBase="/"
       src={work.image ? undefined : swatch(work.tint)}
       logoSrc={work.image}
@@ -106,7 +109,7 @@ function FeaturedWorks() {
       notes={work.notes}
       url={work.url}
       comingSoon={work.comingSoon}
-      style={{ flex: '0 0 auto', scrollSnapAlign: mobile ? 'center' : 'none' }}
+      style={{ flex: '0 0 auto', scrollSnapAlign: mobile ? 'center' : 'none', marginTop: mobile ? 0 : [0, 22, -8, 28, 6, -12, 18][index % 7] }}
     />
   ));
 
@@ -123,20 +126,26 @@ function FeaturedWorks() {
           flexDirection: 'column',
           justifyContent: 'center',
           backgroundColor: 'var(--paper)',
-          backgroundImage: 'radial-gradient(var(--dot) var(--dot-size), transparent var(--dot-size))',
+          backgroundImage: 'var(--dot-gradient)',
           backgroundSize: 'var(--grid-pitch) var(--grid-pitch)',
         }}
       >
         <div style={{ padding: mobile ? '0 24px' : '0 70px', marginBottom: 34, position: 'relative' }}>
-          <img src="/assets/tape-blue.png" alt="" style={{ position: 'absolute', width: mobile ? 160 : 320, top: -20, left: mobile ? 8 : 52, transform: 'rotate(-2deg)', filter: 'drop-shadow(2px 2px 4px rgba(0,0,0,.4))' }} />
-          <Heading level="title" style={{ position: 'relative' }}>featured works</Heading>
-          <MonoText muted style={{ marginTop: 12, maxWidth: 520, position: 'relative' }}>
+          
+          <Heading level="title" style={{ position: 'relative', zIndex: 1 }}>featured works</Heading>
+          <MonoText muted style={{ marginTop: 12, maxWidth: 520, position: 'relative', zIndex: 1 }}>
             {mobile
               ? 'swipe sideways to flip through the projects. tap a photo to read the back.'
-              : 'keep scrolling - the works run sideways, like flipping through a notebook. hover a photo to read the back.'}
+              : 'keep scrolling - the works run sideways, like flipping through a notebook.'}
           </MonoText>
         </div>
         <div style={{ position: 'relative' }}>
+          {!mobile && (
+            <StickyNote tilt={5} size={168} className="featured-note" style={{ position: 'absolute', top: -168, right: 90, zIndex: 3, minHeight: 0, padding: '26px 18px 18px', fontSize: 14 }}>
+              <Fastener kind="pin" seed="featured-note" style={{ top: -8 }} />
+              hover a photo to flip it - the back has the story.
+            </StickyNote>
+          )}
           <div
             ref={trackRef}
             style={{
@@ -220,26 +229,36 @@ function Footer() {
 export function HomeScreen() {
   return (
     <div>
-      <section className="hero-section" style={{ position: 'relative', padding: '30px 70px 66px' }}>
-        <div className="hero-stickies" style={{ position: 'absolute', right: 60, top: 20 }}>
-          <StickyNote tilt={4} size={196} style={{ position: 'absolute', top: 0, right: 0 }}>
-            since 2024 - we build sites with a soul.
-          </StickyNote>
-          <StickyNote tilt={-6} size={172} color="#c9e5ff" style={{ position: 'absolute', top: 150, right: 74 }}>
-            raw · organic · personal
-          </StickyNote>
+      <section className="h2-hero">
+        <span className="h2-fold" aria-hidden="true" />
+
+        <svg className="h2-doodles" viewBox="0 0 1842 1202" aria-hidden="true">
+          <g transform="translate(-278 0)" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path className="hc-draw" pathLength="1" style={{ '--d': 1.5 }} d="M887 546 C930 572 972 586 1012 578 M996 561 L1013 578 L993 591" stroke="#2a5be0" strokeWidth="3" />
+            
+          </g>
+        </svg>
+        <span className="h2-idea" aria-hidden="true">idea → form</span>
+
+        <div className="h2-text">
+          <p className="h2-eyebrow">a design studio — web, brand &amp; interiors</p>
+          <h1 className="h2-h1">
+            <span>crafting</span>
+            <span>elevated</span>
+            <span className="h2-hl"><em>digital</em></span>
+            <span>experiences</span>
+          </h1>
+          <p className="h2-lede">
+            we help businesses grow by crafting powerful digital platforms that drive conversion and define your identity in the online space.
+          </p>
+          <div className="h2-cta">
+            <a className="h2-btn" href="/works">view works</a>
+            <a className="h2-btn h2-btn-solid" href="/contact">get in touch</a>
+          </div>
+          <p className="h2-scroll">↓ scroll</p>
         </div>
 
-        <MonoText muted style={{ marginBottom: 22 }}>a design studio - web, brand & interiors</MonoText>
-        <Heading className="hero-h1" style={{ maxWidth: 820, fontSize: 88 }}>crafting elevated <span style={{ color: 'var(--tape-blue)' }}>digital</span> experiences</Heading>
-        <MonoText style={{ maxWidth: 600, marginTop: 32, lineHeight: 1.7 }}>
-          we help businesses grow by crafting powerful digital platforms that drive conversion and define your identity in the online space.
-        </MonoText>
-        <div style={{ marginTop: 38, display: 'flex', gap: 18 }}>
-          <Button as="a" href="/works" size="lg">view works</Button>
-          <Button as="a" href="/contact" size="lg" variant="solid">get in touch</Button>
-        </div>
-        <MonoText muted size="small" style={{ marginTop: 54, letterSpacing: '.2em' }}>↓ scroll</MonoText>
+        <HeroCollage />
       </section>
 
       <Divider />
@@ -267,7 +286,10 @@ export function HomeScreen() {
       </section>
 
       <section className="cta-section" style={{ background: 'var(--tape-blue)', padding: '92px 70px', position: 'relative', overflow: 'hidden' }}>
-        <img src="/assets/tape-cream.png" alt="" style={{ position: 'absolute', width: 240, top: -20, right: 120, transform: 'rotate(8deg)', opacity: 0.9 }} />
+        <StickyNote tilt={6} size={176} color="#faf0b8" className="cta-note" style={{ position: 'absolute', top: 54, right: 130, minHeight: 0 }}>
+          <Fastener kind="pin" seed="cta-note" style={{ top: -9 }} />
+          your idea goes here. we'll bring the tape.
+        </StickyNote>
         <MonoText style={{ color: '#fff', letterSpacing: '.14em', marginBottom: 20 }}>got something in mind?</MonoText>
         <Heading className="cta-h2" style={{ color: '#fff', fontSize: 72, maxWidth: 900 }}>let's make something unrepeatable</Heading>
         <div style={{ marginTop: 40 }}>

@@ -15,6 +15,7 @@ export function Tape({
   width = 180,
   tilt = -6,
   assetBase = '',
+  className = '',
   style = {},
   ...rest
 }) {
@@ -24,6 +25,7 @@ export function Tape({
   const ratio = color === 'blue' ? 0.4 : 0.36;
   return (
     <img
+      className={`sc-tape ${className}`.trim()}
       src={src}
       alt=""
       aria-hidden="true"

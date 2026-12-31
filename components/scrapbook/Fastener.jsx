@@ -22,7 +22,7 @@ function Tape({ src, style }) {
   return <img className="sc-tape" src={src} alt="" aria-hidden="true" draggable={false} style={{ ...base, height: 'auto', filter: tapeShadow, ...style }} />;
 }
 
-export function Fastener({ kind = 'tape', seed = 'x', assetBase = '', style = {} }) {
+export function Fastener({ kind = 'tape', seed = 'x', assetBase = '', compact = false, style = {} }) {
   if (!kind || kind === 'none') return null;
   const cream = `${assetBase}assets/tape-cream.png`;
   const blue = `${assetBase}assets/tape-blue.png`;
@@ -36,13 +36,13 @@ export function Fastener({ kind = 'tape', seed = 'x', assetBase = '', style = {}
     return <Tape src={blue} style={{ width: `${44 + j('w', 4)}%`, top: `${-19 + j('t', 1.5)}%`, left: `${28 + j('l', 6)}%`, rotate: `${-24 + j('r', 5)}deg`, zIndex: 3, ...style }} />;
   }
   if (kind === 'corner') {
-    return <Tape src={cream} style={{ width: '36%', top: `${1 + j('t', 1)}%`, left: `${-11 + j('l', 2)}%`, rotate: `${-40 + j('r', 4)}deg`, zIndex: 3, ...style }} />;
+    return <Tape src={cream} style={{ width: compact ? '30%' : '36%', top: `${1 + j('t', 1)}%`, left: `${(compact ? -4 : -11) + j('l', 2)}%`, rotate: `${-40 + j('r', 4)}deg`, zIndex: 3, ...style }} />;
   }
   if (kind === 'double') {
     return (
       <>
-        <Tape src={cream} style={{ width: '25%', top: `${-3 + j('t', 1)}%`, left: `${-7 + j('l', 2)}%`, rotate: `${-38 + j('r', 4)}deg`, zIndex: 3, ...style }} />
-        <Tape src={cream} style={{ width: '25%', top: `${-3 + j('t2', 1)}%`, right: `${-7 + j('l2', 2)}%`, rotate: `${38 + j('r2', 4)}deg`, zIndex: 3, ...style }} />
+        <Tape src={cream} style={{ width: compact ? '21%' : '25%', top: `${-3 + j('t', 1)}%`, left: `${(compact ? -2 : -7) + j('l', 1.5)}%`, rotate: `${-38 + j('r', 4)}deg`, zIndex: 3, ...style }} />
+        <Tape src={cream} style={{ width: compact ? '21%' : '25%', top: `${-3 + j('t2', 1)}%`, right: `${(compact ? -2 : -7) + j('l2', 1.5)}%`, rotate: `${38 + j('r2', 4)}deg`, zIndex: 3, ...style }} />
       </>
     );
   }

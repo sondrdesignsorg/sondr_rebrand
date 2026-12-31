@@ -63,7 +63,7 @@ export function FlipPolaroid({
             filter: 'drop-shadow(0 6px 14px rgba(0,0,0,0.20))',
           }}
         >
-          {fastener && <Fastener kind={fastener} seed={caption || title || String(tilt)} assetBase={assetBase} />}
+          {fastener && <Fastener kind={fastener} seed={caption || title || String(tilt)} assetBase={assetBase} compact={!width} />}
           <div style={{ position: 'relative', width: '100%', aspectRatio: '731 / 951' }}>
             {/* Frame first — sets container height and provides the border */}
             <img src={frame} alt="" aria-hidden="true" draggable={false}
@@ -97,8 +97,8 @@ export function FlipPolaroid({
           </div>
           {caption != null && (
             <figcaption style={{
-              position: 'absolute', left: '9%', right: '9%', bottom: '8%',
-              fontFamily: 'var(--font-mono)', fontSize: width ? 13 : 'clamp(8.5px, 2.5vw, 12px)', letterSpacing: width ? 'var(--tracking-wide)' : '.04em', lineHeight: 1.2,
+              position: 'absolute', left: '10%', right: '10%', bottom: width ? '8%' : '6.5%', overflowWrap: 'anywhere',
+              fontFamily: 'var(--font-mono)', fontSize: width ? 13 : 'clamp(8px, 2.3vw, 11px)', letterSpacing: width ? 'var(--tracking-wide)' : '.04em', lineHeight: 1.2,
               color: 'var(--ink)', textAlign: 'center',
             }}>{caption}</figcaption>
           )}

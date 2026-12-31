@@ -40,7 +40,7 @@ export function PolaroidCard({
 
   const front = (
     <>
-      {(fastener || tape) && <Fastener kind={fastener || 'tape'} seed={seed} assetBase={assetBase} />}
+      {(fastener || tape) && <Fastener kind={fastener || 'tape'} seed={seed} assetBase={assetBase} compact={!width} />}
       <div style={{ position: 'relative', width: '100%', aspectRatio: '731 / 951' }}>
         <div
           style={{
@@ -84,7 +84,7 @@ export function PolaroidCard({
             position: 'absolute',
             left: '9%', right: '9%', bottom: '10%',
             fontFamily: 'var(--font-mono)',
-            fontSize: width ? '13px' : 'clamp(8.5px, 2.5vw, 12px)',
+            fontSize: width ? '13px' : 'clamp(8px, 2.3vw, 11px)',
             letterSpacing: width ? 'var(--tracking-wide)' : '.04em',
             lineHeight: 1.2,
             color: 'var(--ink)',

@@ -56,10 +56,11 @@ export function WorksScreen() {
 
       <div style={{
         display: 'grid',
-        gridTemplateColumns: mobile ? 'repeat(2, 1fr)' : 'repeat(auto-fill, minmax(240px, 1fr))',
+        gridTemplateColumns: mobile ? 'repeat(2, minmax(0, 1fr))' : 'repeat(auto-fill, minmax(240px, 1fr))',
         gap: mobile ? '48px 16px' : '64px 48px',
         marginTop: 56,
         justifyItems: 'center',
+        padding: mobile ? '0 10px' : 0,
       }}>
         {shown.map((work, index) => (
           <FlipPolaroid

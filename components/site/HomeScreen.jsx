@@ -152,7 +152,7 @@ function FeaturedWorks() {
               display: 'flex',
               alignItems: 'center',
               gap: 60,
-              padding: mobile ? '10px 24px 40px' : '10px 70px',
+              padding: mobile ? '34px 24px 40px' : '10px 70px',
               overflowX: mobile ? 'auto' : 'visible',
               WebkitOverflowScrolling: 'touch',
               scrollSnapType: mobile ? 'x mandatory' : 'none',
